@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>PRADA - Awan Eye Vision</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  body { font-family: Arial; margin: 0; background: white; }
+  .main { display: flex; gap: 30px; max-width: 1000px; margin: auto; padding: 20px; }
+  .left { width: 50%; }
+
+  /* SB SQUARE, KOI BACKGROUND NAHI - SIRF PIC */
+  .pic-box { width: 100%; aspect-ratio: 1/1; background: transparent; overflow: hidden; }
+  .pic-box img { width: 100%; height: 100%; object-fit: auto; display: block; }
+  .thumbs { display: flex; gap: 10px; margin-top: 10px; }
+  .thumbs div { width: 90px; height: 90px; aspect-ratio: 1/1; overflow: hidden; background: transparent; border: 1px solid #eee; cursor: pointer; }
+  .thumbs img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  .right { width: 50%; }
+  .right h1 { font-size: 32px; margin: 0; }
+  .stars { color: #ffaa00; margin: 8px 0; }
+  .price { font-size: 26px; font-weight: bold; margin: 15px 0; }
+  .btns { display: flex; gap: 10px; }
+  .btn-blue { flex: 1; background: #2f6bff; color: white; border: none; padding: 14px; border-radius: 8px; font-weight: bold; cursor: pointer; }
+  .btn-white { flex: 1; background: white; border: 1px solid #999; padding: 14px; border-radius: 8px; cursor: pointer; }
+  .box { background: #f9f9f9; padding: 15px; border-radius: 10px; margin-top: 15px; display: none; }
+  .box label { font-size: 13px; font-weight: bold; display: block; margin-top: 12px; }
+  select, input { width: 100%; padding: 11px; margin-top: 5px; border: 1px solid #ccc; border-radius: 8px; box-sizing: border-box; }
+  .power-row { display: flex; gap: 10px; }
+  .help-box { display: flex; justify-content: space-between; align-items: center; background: #f9f9f9; padding: 15px; border-radius: 10px; margin-top: 20px; }
+  .whatsapp { background: white; border: 1px solid #ddd; padding: 10px 15px; border-radius: 20px; color: #2f6bff; cursor: pointer; font-weight: bold; }
+  .cart { width: 100%; background: #0a2a6b; color: white; padding: 14px; border: none; border-radius: 8px; margin-top: 20px; font-size: 16px; cursor: pointer; }
+  @media (max-width: 700px){ .main{flex-direction:column;} .left,.right{width:100%;} }
+</style>
+</head>
+<body>
+
+<div class="main">
+  <div class="left">
+    <div class="pic-box">
+      <img id="bigPic" src="prada1.jpeg">
+    </div>
+    <div class="thumbs">
+      <div onclick="bigPic.src='prada1.jpeg'"><img src="prada1.jpeg"></div>
+      <div onclick="bigPic.src='prada2.jpeg'"><img src="prada2.jpeg"></div>
+      <div onclick="bigPic.src='prada3.jpeg'"><img src="prada3.jpeg"></div>
+    </div>
+  </div>
+
+  <div class="right">
+    <h1>PRADA</h1>
+    <div class="stars">★★★★★ 5.0 (1)</div>
+    <div class="price" id="price">Rs 3,500</div>
+
+    <div class="btns">
+      <button class="btn-blue" onclick="showLens()">Select Lenses</button>
+      <button class="btn-white" onclick="showFrame()">Frame Only</button>
+    </div>
+
+    <div class="box" id="lensBox">
+      <label>1. Lens kis ke liye chahiye?</label>
+      <select>
+        <option>Nazar ka chashma (Power wala)</option>
+        <option>Zero Power - Sirf Fashion</option>
+        <option>Computer / Mobile ke liye</option>
+      </select>
+      <label>2. Lens ki Quality</label>
+      <select id="lensType" onchange="updatePrice()">
+        <option value="0">Normal Lens - Free</option>
+        <option value="500">Blue Cut Lens - + Rs 500</option>
+        <option value="800">Photochromic (Dhoop me kala) - + Rs 800</option>
+        <option value="1000">Blue Cut + Anti-Glare - + Rs 1,000</option>
+      </select>
+      <label>3. Apna Power Likhen</label>
+      <div class="power-row">
+        <input placeholder="Right Eye - SPH">
+        <input placeholder="Left Eye - SPH">
+      </div>
+      <div class="power-row">
+        <input placeholder="Right CYL">
+        <input placeholder="Left CYL">
+      </div>
+      <input placeholder="PD (agar pata ho)">
+      <label>Prescription hai to yahan bhejen</label>
+      <input type="file">
+    </div>
+
+    <p id="frameNote" style="display:none; font-size:13px; color:grey;">Sirf Frame milega, Lens nahi hoga. Price Rs 1,000</p>
+
+    <div class="help-box">
+      <div><b>Need help ordering?</b><br><span style="font-size:12px;">Chat with our optical team</span></div>
+      <button class="whatsapp" onclick="orderWhatsApp()">Order via WhatsApp</button>
+    </div>
+
+    <div style="margin-top:15px;"> AR Try-On</div>
+    <button class="cart" onclick="orderWhatsApp()">Add to Cart</button>
+  </div>
+</div>
+
+<script>
+function showLens(){
+  document.getElementById('lensBox').style.display = 'block';
+  document.getElementById('frameNote').style.display = 'none';
+  updatePrice();
+}
+function showFrame(){
+  document.getElementById('lensBox').style.display = 'none';
+  document.getElementById('frameNote').style.display = 'block';
+  document.getElementById('price').innerText = 'Rs 1,000';
+}
+function updatePrice(){
+  var extra = parseInt(document.getElementById('lensType').value);
+  document.getElementById('price').innerText = 'Rs ' + (1000 + extra).toLocaleString();
+}
+function orderWhatsApp(){
+  var msg = "Assalam-o-Alaikum! Mujhe *PRADA* order karna hai. Price Rs 1,000";
+  window.open("https://wa.me/923190451497?text=" + encodeURIComponent(msg));
+}
+</script>
+
+</body>
+</html>

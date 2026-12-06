@@ -1,0 +1,363 @@
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+body { background: #fff; color: #222; }
+
+.top-black { background: #111; color: #fff; text-align: center; padding: 9px; font-size: 13px; font-weight: bold; }
+.top-black a { color: #fff; margin-left: 5px; }
+
+.top-info { display: flex; justify-content: space-between; padding: 8px 25px; font-size: 12px; color: #555; border-bottom: 1px solid #eee; flex-wrap: wrap; gap: 5px; }
+
+.main-header { display: flex; justify-content: space-between; align-items: center; padding: 14px 28px; background: #fff; flex-wrap: wrap; gap: 10px; position: relative; }
+.logo-box { display: flex; align-items: center; gap: 8px; font-weight: bold; font-size: 26px; }
+.logo-box img { width: 120px; height: 38px; object-fit: contain; }
+
+.main-nav { display: flex; gap: 22px; align-items: center; flex-wrap: wrap; }
+.main-nav a { text-decoration: none; color: #222; font-size: 14px; font-weight: 500; }
+.nav-item { position: relative; padding: 10px 0; }
+.dropdown { display: none; position: absolute; top: 100%; left: -80px; width: 700px; max-width: 90vw; background: #fff; box-shadow: 0 15px 40px rgba(0,0,0,0.12); border-radius: 8px; padding: 22px; z-index: 100; gap: 30px; }
+.nav-item:hover .dropdown { display: flex; }
+.drop-left { width: 200px; flex-shrink: 0; }
+.drop-left h3, .drop-right h3 { font-size: 18px; margin-bottom: 12px; }
+.drop-left a { display: block; padding: 8px 0; font-size: 14px; color: #333; }
+.drop-right p { font-size: 14px; color: #666; }
+
+.header-icons { display: flex; gap: 14px; align-items: center; }
+.icon-btn { position: relative; width: 38px; height: 38px; background: none; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.icon-btn svg { width: 22px; height: 22px; fill: none; stroke: #222; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.badge { position: absolute; top: -2px; right: -2px; background: #4f46e5; color: #fff; font-size: 10px; width: 16px; height: 16px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+
+.hero { width: 100%; overflow: hidden; }
+.hero img { width: 100%; height: auto; display: block; }
+
+.card-section { padding: 20px; display: flex; justify-content: center; }
+.card { width: 100%; max-width: 420px; border-radius: 18px; overflow: hidden; background: #f8f5f0; }
+.card img { width: 100%; display: block; aspect-ratio: 3/4; object-fit: cover; }
+.card-text { padding: 18px; }
+.card-text h2 { font-size: 24px; margin-bottom: 6px; }
+.card-text p { font-size: 15px; color: #666; }
+.price { font-weight: bold; font-size: 18px; margin-top: 10px; color: #111 !important; }
+
+.payment-box { margin-top: 18px; padding: 15px; background: #fff; border: 1px solid #ddd; border-radius: 12px; }
+.payment-box h3 { font-size: 16px; margin-bottom: 10px; }
+.pay-option { display: block; padding: 10px; border: 1px solid #ddd; border-radius: 10px; margin-bottom: 8px; cursor: pointer; font-size: 15px; }
+.pay-info { background: #f0f8f0; padding: 12px; border-radius: 10px; font-size: 14px; line-height: 1.6; margin-top: 10px; }
+.hidden { display: none; }
+.order-btn { width: 100%; padding: 13px; margin-top: 12px; background: #111; color: #fff; border: none; border-radius: 10px; font-size: 16px; cursor: pointer; }
+
+.footer { background: #111; color: #fff; text-align: center; padding: 25px; margin-top: 20px; }
+.footer h3 { margin-bottom: 8px; }
+.footer p { font-size: 14px; margin-bottom: 5px; color: #ccc; }
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+.style-section{
+  padding: 50px 20px;
+  max-width: 1200px;
+  margin: auto;
+  text-align: center;
+}
+
+.style-heading{
+  font-size: 32px;
+  font-weight: 600;
+  color: #1a1a1a;
+}
+
+.style-sub{
+  color: #777;
+  margin: 8px 0 30px;
+  font-size: 15px;
+}
+
+.style-grid{
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.style-card{
+  position: relative;
+  display: block;
+  height: 420px;
+  border-radius: 16px;
+  overflow: hidden;
+  text-decoration: none;
+  background: #a8b8a0;
+  cursor: pointer;
+}
+
+.style-card img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  transition: transform 0.6s ease;
+}
+
+.style-overlay{
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.60) 0%, rgba(0,0,0,0) 50%);
+  opacity: 0.85;
+  transition: opacity 0.4s ease;
+}
+
+
+.style-text{
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 18px;
+  height: 88px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  text-align: left;
+  color: #fff;
+  z-index: 2;
+}
+
+.style-text h3{
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.style-text p{
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.4;
+  margin-top: 6px;
+  min-height: 42px;
+}
+
+/* HOVER EFFECT */
+.style-card:hover img{
+  transform: scale(1.08);
+}
+.style-card:hover .style-overlay{
+  opacity: 1;
+}
+.style-card:hover .style-text{
+  transform: translateY(-4px);
+}
+
+@media (max-width: 900px){
+  .style-grid{ grid-template-columns: repeat(2, 1fr); }
+  .style-card{ height: 340px; }
+  .style-text h3{ font-size: 24px; }
+}
+
+@media (max-width: 480px){
+  .style-card{ height: 300px; }
+  .style-text h3{ font-size: 22px; }
+  .style-text p{ font-size: 14px; }
+}
+
+.vibe-section {
+  text-align: center;
+  padding: 40px 20px;
+  background: #white;
+}
+.vibe-small {
+  font-size: 12px;
+  letter-spacing: 3px;
+  color: #888;
+  margin-bottom: 10px;
+}
+.vibe-title {
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.vibe-sub {
+  font-size: 15px;
+  color: #666;
+  margin-bottom: 22px;
+}
+.vibe-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+}
+.vibe-btn {
+  text-decoration: none;
+  padding: 10px 20px;
+  border: 1px solid #999;
+  border-radius: 30px;
+  font-size: 14px;
+  color: #222;
+  background: transparent;
+}
+.vibe-btn.active {
+  background: #111;
+  color: #fff;
+  border-color: #111;
+}
+.vibe-btn.dark {
+  background: #111;
+  color: #fff;
+  border-color: #111;
+}
+.daily-title { font-size: 24px; margin-bottom: 6px; }
+.daily-sub { font-size: 14px; color: #666; margin-bottom: 20px; }
+
+.vibe-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+.vibe-card {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 460px;
+  overflow: hidden;
+  border-radius: 6px;
+}
+.vibe-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+/* HOVER */
+.vibe-card:hover img {
+  transform: scale(1.05);
+  filter: brightness(1.05);
+}
+.vibe-card:hover {
+  box-shadow: 0 15px 30px rgba(0,0,0,0.20);
+}
+
+@media (max-width: 800px) {
+  .vibe-grid { grid-template-columns: repeat(2, 1fr); }
+}
+.filter-btn {
+  background: #fff;
+  color: #111;
+  border: 1px solid #ccc;
+}
+
+/* Cursor le jao gi to black */
+.filter-btn:hover {
+  background: #111;
+  color: #fff;
+}
+
+/* Click kar ke ON karo gi to black */
+.filter-btn.active {
+  background: #111;
+  color: #fff;
+}
+/* ===== SB CARDS EQUAL SIZE - NEW ARRIVALS ===== */
+
+/* Card wala pura section - teeno barabar */
+.products,
+.product-grid,
+.cards,
+.new-arrivals,
+
+.product-list {
+  display: grid !important;
+  grid-template-columns: 1fr !important; /* TEENO BARABAR */
+  gap: 15px !important;
+  width: 100% !important;
+}
+
+/* Har ek card */
+.product-card,
+.product,
+.card {
+  width: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  background: white !important;
+  overflow: hidden !important;
+}
+
+/* Pic wala box - SB KA EK JAISA */
+.product-img,
+.card-img,
+.product-image,
+.product-card .img,
+.card .img {
+  width: 100% !important;
+  height: 280px !important; /* SB KI HEIGHT EK JAISI */
+  overflow: hidden !important;
+  background: #eef2f7 !important;
+  flex-shrink: 0 !important;
+}
+
+/* Pic andar - box me fit */
+.product-img img,
+.card-img img,
+.product-image img,
+.product-card img,
+.card img,
+.product img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  display: block !important;
+}
+
+/* Mobile pe 2-2 kar ke aayen */
+@media (max-width: 600px) {
+.products {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 10px;
+  scrollbar-width: none;
+}
+.products::-webkit-scrollbar {
+  display: none;
+}
+.product-card {
+  flex: 0 0 calc(33.333% - 8px);
+  scroll-snap-align: start;
+  min-width: 0;
+}
+.product-card img {
+  width: 100% !important;
+  height: 180px !important;
+  object-fit: contain !important;
+  background: white !important;
+}
+
+/* NEW ARRIVALS - SIRF 3 SHOW, SCROLL PE AGLE 3 POORE */
+.new-arrivals .products,
+.products {
+  display: flex !important;
+  gap: 12px !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  scroll-snap-type: x mandatory !important;
+  scroll-padding-left: 0 !important;
+  padding: 0 0 10px 0 !important;
+  scrollbar-width: none !important;
+}
+.products::-webkit-scrollbar {
+  display: none !important;
+}
+.product-card {
+  flex: 0 0 calc((100% - 30px) / 3) !important;
+  max-width: calc((100% - 30px) / 3) !important;
+  min-width: 0 !important;
+  scroll-snap-align: start !important;
+  scroll-snap-stop: always !important;
+}
+.product-card img {
+  width: 100% !important;
+  height: 220px !important;
+  object-fit: contain !important;
+  background: #f2f6ff !important;
+}

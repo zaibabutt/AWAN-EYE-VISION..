@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Arrivals</title>
+    <a href="style.css" rel="stylesheet">
+</head>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+body { background: #fff; color: #222; }
+
+.top-black { background: #111; color: #fff; text-align: center; padding: 9px; font-size: 13px; font-weight: bold; }
+.top-black a { color: #fff; margin-left: 5px; }
+
+.top-info { display: flex; justify-content: space-between; padding: 8px 25px; font-size: 12px; color: #555; border-bottom: 1px solid #eee; flex-wrap: wrap; gap: 5px; }
+
+.main-header { display: flex; justify-content: space-between; align-items: center; padding: 14px 28px; background: #fff; flex-wrap: wrap; gap: 10px; position: relative; }
+.logo-box { display: flex; align-items: center; gap: 8px; font-weight: bold; font-size: 26px; }
+.logo-box img { width: 120px; height: 38px; object-fit: contain; }
+
+.main-nav { display: flex; gap: 22px; align-items: center; flex-wrap: wrap; }
+.main-nav a { text-decoration: none; color: #222; font-size: 14px; font-weight: 500; }
+.nav-item { position: relative; padding: 10px 0; }
+.dropdown { display: none; position: absolute; top: 100%; left: -80px; width: 700px; max-width: 90vw; background: #fff; box-shadow: 0 15px 40px rgba(0,0,0,0.12); border-radius: 8px; padding: 22px; z-index: 100; gap: 30px; }
+.nav-item:hover .dropdown { display: flex; }
+.drop-left { width: 200px; flex-shrink: 0; }
+.drop-left h3, .drop-right h3 { font-size: 18px; margin-bottom: 12px; }
+.drop-left a { display: block; padding: 8px 0; font-size: 14px; color: #333; }
+.drop-right p { font-size: 14px; color: #666; }
+
+.header-icons { display: flex; gap: 14px; align-items: center; }
+.icon-btn { position: relative; width: 38px; height: 38px; background: none; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.icon-btn svg { width: 22px; height: 22px; fill: none; stroke: #222; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.badge { position: absolute; top: -2px; right: -2px; background: #4f46e5; color: #fff; font-size: 10px; width: 16px; height: 16px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+
+.hero { width: 100%; overflow: hidden; }
+.hero img { width: 100%; height: auto; display: block; }
+
+.card-section { padding: 20px; display: flex; justify-content: center; }
+.card { width: 100%; max-width: 420px; border-radius: 18px; overflow: hidden; background: #f8f5f0; }
+.card img { width: 100%; display: block; aspect-ratio: 3/4; object-fit: cover; }
+.card-text { padding: 18px; }
+.card-text h2 { font-size: 24px; margin-bottom: 6px; }
+.card-text p { font-size: 15px; color: #666; }
+.price { font-weight: bold; font-size: 18px; margin-top: 10px; color: #111 !important; }
+
+.payment-box { margin-top: 18px; padding: 15px; background: #fff; border: 1px solid #ddd; border-radius: 12px; }
+.payment-box h3 { font-size: 16px; margin-bottom: 10px; }
+.pay-option { display: block; padding: 10px; border: 1px solid #ddd; border-radius: 10px; margin-bottom: 8px; cursor: pointer; font-size: 15px; }
+.pay-info { background: #f0f8f0; padding: 12px; border-radius: 10px; font-size: 14px; line-height: 1.6; margin-top: 10px; }
+.hidden { display: none; }
+.order-btn { width: 100%; padding: 13px; margin-top: 12px; background: #111; color: #fff; border: none; border-radius: 10px; font-size: 16px; cursor: pointer; }
+
+.footer { background: #111; color: #fff; text-align: center; padding: 25px; margin-top: 20px; }
+.footer h3 { margin-bottom: 8px; }
+.footer p { font-size: 14px; margin-bottom: 5px; color: #ccc; }
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+.style-section{
+  padding: 50px 20px;
+  max-width: 1200px;
+  margin: auto;
+  text-align: center;
+}
+
+.style-heading{
+  font-size: 32px;
+  font-weight: 600;
+  color: #1a1a1a;
+}
+
+.style-sub{
+  color: #777;
+  margin: 8px 0 30px;
+  font-size: 15px;
+}
+</style>
+
+
+<body>
+
+<!-- TOP BLACK BAR -->
+<div class="top-black">
+  Fresh frames for every point of view &nbsp; <a href="#">SHOP EYEWEAR</a>
+</div>
+
+<!-- TOP INFO BAR -->
+<div class="top-info">
+  <span>Free delivery across Pakistan &nbsp; 👁️ Expert guidance for frames and prescriptions</span>
+  <span>📞 03190451497 &nbsp; Need Help &nbsp; Track Order</span>
+</div>
+
+<!-- MAIN HEADER -->
+<header class="main-header">
+  <div class="logo-box">
+    <img src="logo.png" alt="Awan Eye Vision">
+    <span>Awan Eye Vision</span>
+  </div>
+
+  <nav class="main-nav">
+    <a href="#">Home</a>
+
+    <div class="nav-item">
+      <a href="#">Eyeglasses ▾</a>
+      <div class="dropdown">
+        <div class="drop-left">
+          <h3>Eyeglasses</h3>
+          <a href="#">Shop all</a>
+          <a href="#">Kid's Eyeglasses</a>
+          <a href="#">Men's Eyeglasses</a>
+          <a href="#">Women's Eyeglasses</a>
+        </div>
+        <div class="drop-right">
+          <h3>Explore Eyeglasses</h3>
+          <p>Best frames for kids, men & women</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav-item">
+      <a href="#">Sunglasses ▾</a>
+      <div class="dropdown">
+        <div class="drop-left">
+          <h3>Sunglasses</h3>
+          <a href="#">Shop all</a>
+          <a href="#">Kid's Sunglasses</a>
+          <a href="#">Men's Sunglasses</a>
+          <a href="#">Women's Sunglasses</a>
+        </div>
+        <div class="drop-right">
+          <h3>Explore Sunglasses</h3>
+          <p>Stylish sunglasses for all</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav-item">
+      <a href="#">Transparent Frames ▾</a>
+      <div class="dropdown">
+        <div class="drop-left">
+          <h3>Transparent Frames</h3>
+          <a href="#">Shop all</a>
+          <a href="#">Kid's Transparent</a>
+          <a href="#">Men's Transparent</a>
+          <a href="#">Women's Transparent</a>
+        </div>
+        <div class="drop-right">
+          <h3>Explore Transparent</h3>
+          <p>Clear & light frames</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav-item">
+      <a href="#">EyeCare ▾</a>
+      <div class="dropdown">
+        <div class="drop-left">
+          <h3>EyeCare</h3>
+          <a href="#">Shop all</a>
+            <a href="#">Lens Cleaner</a>
+        </div>
+        <div class="drop-right">
+          <h3>Explore EyeCare</h3>
+          <p>Lens cleaner, solution & care kit</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav-item">
+      <a href="#">Contact Lenses ▾</a>
+      <div class="dropdown">
+        <div class="drop-left">
+          <h3>Contact Lenses</h3>
+          <a href="#">Shop all</a>
+            <a href="#">Daily Lenses</a>
+        </div>
+        <div class="drop-right">
+          <h3>Explore Lenses</h3>
+          <p>Daily, monthly & color lenses</p>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="header-icons">
+    <button class="icon-btn" aria-label="Search">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="16" y1="16" x2="21" y2="21"/></svg>
+    </button>
+    <button class="icon-btn" aria-label="Wishlist">
+      <svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9.5-9C1 8.5 3 5 6.5 5c2 0 3.5 1 5.5 3 2-2 3.5-3 5.5-3C21 5 23 8.5 21.5 12c-2.5 4.5-9.5 9-9.5 9z"/></svg>
+      <span class="badge">0</span>
+    </button>
+    <button class="icon-btn" aria-label="Cart">
+      <svg viewBox="0 0 24 24"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>
+      <span class="badge">0</span>
+    </button>
+    <button class="icon-btn" aria-label="Account">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-6 8-6s8 2 8 6"/></svg>
+    </button>
+  </div>
+</header>
+
+
+
+    <!-- New Arrivals Section Start -->
+<section class="new-arrivals">
+  <div class="na-head">
+    <h2>New Arrivals</h2>
+    <p>Fresh frames. A new favourite for every day.</p>
+    <a href="index.html" style="text-decoration:none; background:#eaf2f8; padding:5px 12px; border-radius:20px; font-weight:bold; color:#000;">← Back</a>
+  </div>
+
+  <div class="na-row">
+
+    <!-- Card 1 - FASHION HUNT -->
+    <a href="fashion-hunt.html" class="na-card">
+      <div class="na-img-box">
+        <span class="ar-badge">AR Try-On</span>
+        <span class="heart" onclick="event.preventDefault(); this.classList.toggle('liked')">♡</span>
+        <img src="fashion-hunt1.jpeg">
+        <span class="tag">FEATURED</span>
+      </div>
+      <h3>FASHION HUNT</h3>
+      <p>PKR 1,500</p>
+    </a>
+
+    <!-- Card 2 - CRYSTAL -->
+    <a href="crystal.html" class="na-card">
+      <div class="na-img-box">
+        <span class="ar-badge">AR Try-On</span>
+        <span class="heart" onclick="event.preventDefault(); this.classList.toggle('liked')">♡</span>
+        <img src="crystal1.jpeg">
+        <span class="tag">FEATURED</span>
+      </div>
+      <h3>CRYSTAL Clear</h3>
+      <p>PKR 1,000</p>
+    </a>
+
+    <!-- Card 3 - ROSE -->
+    <a href="rose.html" class="na-card">
+      <div class="na-img-box">
+        <span class="ar-badge">AR Try-On</span>
+        <span class="heart" onclick="event.preventDefault(); this.classList.toggle('liked')">♡</span>
+        <img src="rose1.jpeg">
+        <span class="tag">FEATURED</span>
+      </div>
+      <h3>ROSE Clear</h3>
+      <p>PKR 1,000</p>
+    </a>
+
+    <!-- Card 4 - RAY-BAN - Ye ab neechay wali row me ayega -->
+    <a href="rayban.html" class="na-card">
+      <div class="na-img-box">
+        <span class="ar-badge">AR Try-On</span>
+        <span class="heart" onclick="event.preventDefault(); this.classList.toggle('liked')">♡</span>
+        <img src="rayban1.jpeg">
+        <span class="tag">FEATURED</span>
+      </div>
+      <h3>RAY-BAN</h3>
+      <p>PKR 3,500</p>
+    </a>
+
+    <!-- Card 5 - MERRELL -->
+    <a href="merrell.html" class="na-card">
+      <div class="na-img-box">
+        <span class="ar-badge">AR Try-On</span>
+        <span class="heart" onclick="event.preventDefault(); this.classList.toggle('liked')">♡</span>
+        <img src="merrell1.jpeg">
+        <span class="tag">FEATURED</span>
+      </div>
+      <h3>Merrell</h3>
+      <p>PKR 1,500</p>
+    </a>
+    <a href="prada.html" class="na-card">
+  <div class="na-img-box">
+    <span class="ar-badge">AR Try-On</span>
+    <span class="heart" onclick="event.preventDefault(); this.classList.toggle('liked')">♡</span>
+    <img src="prada1.jpeg">
+    <span class="tag">FEATURED</span>
+  </div>
+  <h3>PRADA</h3>
+  <p>PKR 3,500</p>
+</a>
+
+  </div>
+</section>
+
+<style>
+.new-arrivals{ max-width:1200px; margin:40px auto; padding:0 15px; font-family:Arial; }
+.na-head{ text-align:center; position:relative; margin-bottom:20px; }
+.na-head h2{ font-size:100px; margin:0; }
+.na-head p{ color:#666; margin:25px 0; }
+
+/* YEHI MAIN FIX HAI - Ab har row me 3, bade bade */
+.na-row{
+  display:grid !important;
+  grid-template-columns:repeat(3, 1fr) !important;
+  gap:20px !important;
+  overflow:visible !important;
+  padding-bottom:10px;
+}
+.na-card{ width:100% !important; min-width:0 !important; text-decoration:none; color:#000; }
+
+.na-img-box{
+  position:relative;
+  background:#e8ecf1;
+  width:100%;
+  aspect-ratio:1/1;
+  border-radius:8px;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.na-img-box img{
+  width:100% !important;
+  height:100% !important;
+  object-fit:contain !important;
+  background:#e8ecf1 !important;
+}
+.ar-badge{ position:absolute; top:10px; left:10px; background:white; font-size:11px; padding:4px 8px; border-radius:20px; }
+.heart{ position:absolute; top:8px; right:10px; font-size:22px; cursor:pointer; background:none; }
+.heart.liked{ color:red; }
+.tag{ position:absolute; bottom:10px; left:10px; background:#f2f2f2; font-size:10px; padding:4px 8px; border-radius:20px; }
+.na-card h3{ font: size 40px;px; margin: 20px;px 0 5px 0; text-transform:uppercase; }
+.na-card p{ font: size 45px;px; margin:0; color:#333; }
+</style>
+<!-- New Arrivals Section End -->
+
+<script src="script.js"></script>
+</body>
+</html>
